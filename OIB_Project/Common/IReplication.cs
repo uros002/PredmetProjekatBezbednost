@@ -10,12 +10,7 @@ namespace Common
     [ServiceContract]
     public interface IReplication
     {
-        [OperationContract]
-        bool ReplicateBlacklistData(List<string> ports, List<string> ips, List<string> protocols);
-
-        [OperationContract]
-        bool ReplicateServiceHosts(Dictionary<string, string> hostInfo);
-
+        
         [OperationContract]
         bool IsAlive();
 

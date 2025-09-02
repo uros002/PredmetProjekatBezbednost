@@ -12,54 +12,8 @@ namespace Service
     {
         private static readonly object lockObject = new object();
 
-        public bool ReplicateBlacklistData(List<string> ports, List<string> ips, List<string> protocols)
-        {
-            try
-            {
-                lock (Database.BlacklistLock)
-                {
+        
 
-                    Database.IsReplicatingChange = true;
-
-                    Database.ports = ports ?? new List<string>();
-                    Database.ips = ips ?? new List<string>();
-                    Database.protocols = protocols ?? new List<string>();
-
-                    // Update the blacklist file
-                    Database.blacklistManager.SaveBlacklist(Database.ports, Database.ips, Database.protocols, true);
-
-                    Console.WriteLine($"Replicated blacklist data: {ports?.Count ?? 0} ports, {ips?.Count ?? 0} IPs, {protocols?.Count ?? 0} protocols");
-                    return true;
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Failed to replicate blacklist data: {ex.Message}");
-                return false;
-            }
-            finally
-            {
-                Database.IsReplicatingChange = false;
-            }
-        }
-
-        public bool ReplicateServiceHosts(Dictionary<string, string> hostInfo)
-        {
-            try
-            {
-                lock (lockObject)
-                {
-                    // Store host information (simplified - you may need to adapt based on your ServiceHost management)
-                    Console.WriteLine($"Replicated {hostInfo?.Count ?? 0} service hosts");
-                    return true;
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Failed to replicate service hosts: {ex.Message}");
-                return false;
-            }
-        }
 
         public bool IsAlive()
         {
@@ -78,7 +32,7 @@ namespace Service
 
                     Database.blacklistManager.SaveBlacklist(Database.ports, Database.ips, Database.protocols);
 
-                    // Ažuriramo checksum da CheckBlacklist zna da je sada validno
+                   
                     //Database.fileChecksum = BlacklistManager.Checksum();
 
                     Console.WriteLine($"Synchronized data at {DateTime.FromBinary(data.Timestamp)}");
